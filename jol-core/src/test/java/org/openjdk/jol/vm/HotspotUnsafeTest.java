@@ -30,12 +30,21 @@ import java.lang.management.ManagementFactory;
 import java.util.Optional;
 
 import static org.apache.commons.lang3.StringUtils.substringAfter;
+import static org.junit.Assume.assumeNotNull;
 import static org.junit.Assert.assertEquals;
 
 public class HotspotUnsafeTest {
     @Test
     public void testAlignment(){
         assertEquals(expectedAlignment(), VM.current().objectAlignment());
+    }
+
+    @Test
+    public void compactObjectHeadersFlagDeterminesClassPointerSize() {
+        Boolean compactObjectHeaders = VMOptions.pollCompactObjectHeaders();
+        assumeNotNull(compactObjectHeaders);
+
+        assertEquals(compactObjectHeaders, VM.current().classPointerSize() == 0);
     }
 
     private int expectedAlignment() {

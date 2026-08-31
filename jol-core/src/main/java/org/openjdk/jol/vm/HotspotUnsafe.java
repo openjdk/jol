@@ -114,7 +114,8 @@ class HotspotUnsafe implements VirtualMachine {
         narrowKlassBase = saDetails.getNarrowKlassBase();
 
         sizes = new Sizes(this);
-        lilliputVM = guessLilliput(addressSize);
+        Boolean compactObjectHeaders = VMOptions.pollCompactObjectHeaders();
+        lilliputVM = (compactObjectHeaders != null) ? compactObjectHeaders : guessLilliput(addressSize);
     }
 
     HotspotUnsafe(Unsafe u, Instrumentation inst) {
@@ -170,7 +171,8 @@ class HotspotUnsafe implements VirtualMachine {
 
         sizes = new Sizes(this);
 
-        lilliputVM = guessLilliput(addressSize);
+        Boolean compactObjectHeaders = VMOptions.pollCompactObjectHeaders();
+        lilliputVM = (compactObjectHeaders != null) ? compactObjectHeaders : guessLilliput(addressSize);
     }
 
     private boolean guessLilliput(int addressSize) {
