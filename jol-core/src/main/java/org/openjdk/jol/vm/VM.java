@@ -54,7 +54,8 @@ public class VM {
 
         String name = System.getProperty("java.vm.name");
         if (!name.contains("HotSpot") && !name.contains("OpenJDK")) {
-            throw new IllegalStateException("Only HotSpot/OpenJDK VMs are supported");
+            System.err.println("WARNING: Running on a non-HotSpot JVM (" + name
+                               + "), so the results may not be accurate");
         }
 
         Unsafe u = tryUnsafe();
