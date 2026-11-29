@@ -56,6 +56,14 @@ class VMOptions {
         }
     }
 
+    public static Boolean pollCompactObjectHeaders() {
+        try {
+            return Boolean.valueOf(getString("UseCompactObjectHeaders"));
+        } catch (Exception exp) {
+            return null;
+        }
+    }
+
     public static Integer pollObjectAlignment() {
         if (Boolean.TRUE.equals(pollCompressedOops())) {
             try {
